@@ -1,21 +1,47 @@
-# shadcn/ui monorepo template
+# fyb design system monorepo
 
-This is a Next.js monorepo template with shadcn/ui.
+This repository is a pnpm + Turborepo workspace with:
 
-## Adding components
+- `apps/web`: local sandbox app for iterating on the design system
+- `packages/ui`: publishable React UI package
 
-To add components to your app, run the following command at the root of your `web` app:
+## Local development
+
+From the repo root:
 
 ```bash
-pnpm dlx shadcn@latest add button -c apps/web
+pnpm install
+pnpm dev
 ```
 
-This will place the ui components in the `packages/ui/src/components` directory.
+## Build the UI package
 
-## Using components
+```bash
+pnpm --filter @workspace/ui build
+```
 
-To use the components in your app, import them from the `ui` package.
+## Publish the UI package
+
+The UI package is configured for npm publish from `packages/ui`.
+
+```bash
+pnpm --filter @workspace/ui build
+pnpm --filter @workspace/ui publish --access public
+```
+
+Before your first publish, set a package name you own in `packages/ui/package.json`.
+
+## Consume from another app
+
+Install in another frontend package:
+
+```bash
+pnpm add @workspace/ui
+```
+
+Then import components and styles:
 
 ```tsx
-import { Button } from "@workspace/ui/components/button";
+import "@workspace/ui/globals.css"
+import { Button } from "@workspace/ui/components/button"
 ```
